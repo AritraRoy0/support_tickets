@@ -1,5 +1,5 @@
 -- ============================================================
--- CS301 Final Project - database.sql (updated for PDO checkpoint)
+-- CS301 Final Project - database.sql (final submission)
 -- Project: IT Help Desk Ticket System
 -- Author:  Roy Mazumder
 -- Database: helpdesk_db
@@ -56,6 +56,7 @@ CREATE TABLE `tickets` (
   `description`    TEXT         NOT NULL,
   `priority`       ENUM('Low','Medium','High','Urgent') NOT NULL DEFAULT 'Medium',
   `status`         ENUM('Open','In Progress','Resolved','Closed') NOT NULL DEFAULT 'Open',
+  `attachment`     VARCHAR(255) DEFAULT NULL,       -- screenshot file name in uploads/
   `created_at`     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at`     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`ticket_id`),
@@ -95,15 +96,23 @@ CREATE TABLE `ticket_comments` (
 
 -- ============================================================
 -- Sample records
--- (password_hash values are placeholder bcrypt-format strings)
+-- password_hash values were made with PHP's password_hash().
+--   roymazumder4@gmail.com (admin)       password: password
+-- Every other sample account's password is:  pa55word
+--   admin@helpdesk.test    (admin)
+--   mlopez@helpdesk.test   (technician)
+--   jcarter@helpdesk.test  (technician)
+--   pshah@helpdesk.test    (user)
+--   kobrien@helpdesk.test  (user)
 -- ============================================================
 
 INSERT INTO `users` (`user_id`, `first_name`, `last_name`, `email`, `password_hash`, `role`) VALUES
-(1, 'Admin',  'User',     'admin@helpdesk.test',   '$2y$10$abcdefghijklmnopqrstuuAdminHashPlaceholder0000000000', 'admin'),
-(2, 'Maria',  'Lopez',    'mlopez@helpdesk.test',  '$2y$10$abcdefghijklmnopqrstuuTechHashPlaceholder00000000000', 'technician'),
-(3, 'James',  'Carter',   'jcarter@helpdesk.test', '$2y$10$abcdefghijklmnopqrstuuTechHashPlaceholder11111111111', 'technician'),
-(4, 'Priya',  'Shah',     'pshah@helpdesk.test',   '$2y$10$abcdefghijklmnopqrstuuUserHashPlaceholder00000000000', 'user'),
-(5, 'Kevin',  'O''Brien', 'kobrien@helpdesk.test', '$2y$10$abcdefghijklmnopqrstuuUserHashPlaceholder11111111111', 'user');
+(1, 'Admin',  'User',     'admin@helpdesk.test',   '$2y$10$tSIlS.KWC.Pxtv/kxJY7OutZXOQlxUKrjYs0wWgMgCo21oK3nV7V.', 'admin'),
+(2, 'Maria',  'Lopez',    'mlopez@helpdesk.test',  '$2y$10$xC3b50pYqBQLYdNc2p5G5.20b.FpA9GZ5.JPvq/SNcQsFdA8ShGFe', 'technician'),
+(3, 'James',  'Carter',   'jcarter@helpdesk.test', '$2y$10$2CwWA/F0Tnp37nfYDxz8Guwwl636ZQEM74kg5HBZc3Rm0RPrB0lLm', 'technician'),
+(4, 'Priya',  'Shah',     'pshah@helpdesk.test',   '$2y$10$EHZKdfdSdxJdXNUjfVeUhOHcHw.6DTKX3cJnVGL0iCi4c.B9jvzQG', 'user'),
+(5, 'Kevin',  'O''Brien', 'kobrien@helpdesk.test', '$2y$10$i41lgeonR6r8FVEb8cOK8e8YWidwPUZpdXnoXT1jcvtHpyP9macK2', 'user'),
+(6, 'Roy',    'Mazumder', 'roymazumder4@gmail.com', '$2y$10$K8QffnB4SFC/0O3Pn0nZ0eLL8kfd8tarjccU04YZCQW2/Ae2WMx4i', 'admin');
 
 INSERT INTO `categories` (`category_id`, `category_name`, `description`) VALUES
 (1, 'Hardware', 'Laptops, desktops, printers, peripherals'),

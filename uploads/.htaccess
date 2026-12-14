@@ -1,0 +1,6 @@
+# Uploaded images are only ever served as files.
+# Don't list the folder, and never run a script that ends up in here.
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php\d|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>

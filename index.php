@@ -1,4 +1,5 @@
 <?php
+require('util/auth.php');
 require('model/database.php');
 require('model/ticket_db.php');
 

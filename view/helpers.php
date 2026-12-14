@@ -1,8 +1,23 @@
 <?php
 // Small formatting helpers shared by the views.
 
+/**
+ * Work out the site's base URL (e.g. "/Roy_Final_Project/") from where this
+ * project folder sits inside htdocs, so links keep working even if the
+ * folder is renamed after it is unzipped.
+ */
+function detect_base_url() {
+    $doc_root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+    $app_dir = realpath(__DIR__ . '/..');   // the project folder
+    if ($doc_root && $app_dir && stripos($app_dir, $doc_root) === 0) {
+        $path = str_replace('\\', '/', substr($app_dir, strlen($doc_root)));
+        return rtrim($path, '/') . '/';
+    }
+    return '/Roy_Final_Project/';   // fallback: the folder name used in development
+}
+
 // Base URL of the site, used to build links that work from any folder
-const BASE_URL = '/Roy_Final_Project/';
+define('BASE_URL', detect_base_url());
 
 /** Turn a value like "In Progress" into a CSS class like "in-progress". */
 function css_slug($value) {

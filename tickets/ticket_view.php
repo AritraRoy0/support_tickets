@@ -55,6 +55,18 @@ include '../view/header.php';
             <h2>Description</h2>
             <p><?php echo nl2br(htmlspecialchars($ticket['description'])); ?></p>
         </section>
+
+        <?php if ($ticket['attachment']): ?>
+            <!-- The uploaded image; the file name comes from the tickets.attachment column -->
+            <section class="ticket-attachment">
+                <h2>Screenshot</h2>
+                <?php $image_url = BASE_URL . 'uploads/' . htmlspecialchars($ticket['attachment']); ?>
+                <a href="<?php echo $image_url; ?>" target="_blank" rel="noopener">
+                    <img src="<?php echo $image_url; ?>" alt="Screenshot attached to ticket #<?php echo $ticket['ticket_id']; ?>">
+                </a>
+                <p class="hint">Click the image to open it full size.</p>
+            </section>
+        <?php endif; ?>
     </article>
 
     <section class="card" aria-labelledby="activity-heading">
@@ -87,6 +99,21 @@ include '../view/header.php';
             <a class="button" href="?action=show_add_form">Submit another ticket</a>
         <?php endif; ?>
         <a class="button secondary" href=".">&larr; Back to all tickets</a>
+
+        <?php if (is_logged_in()): ?>
+            <!-- Only logged-in users see Edit and Delete (the controller checks too) -->
+            <span class="button-row-end">
+                <a class="button secondary" href="?action=show_edit_form&amp;ticket_id=<?php echo $ticket['ticket_id']; ?>">Edit ticket</a>
+                <form action="." method="post" class="inline-form"
+                    onsubmit="return confirm('Delete ticket #<?php echo $ticket['ticket_id']; ?>? This also deletes its activity and cannot be undone.');">
+                    <input type="hidden" name="action" value="delete_ticket">
+                    <input type="hidden" name="ticket_id" value="<?php echo $ticket['ticket_id']; ?>">
+                    <button type="submit" class="button danger">Delete ticket</button>
+                </form>
+            </span>
+        <?php else: ?>
+            <p class="muted button-row-note"><a href="<?php echo BASE_URL; ?>account/">Log in</a> to edit or delete this ticket.</p>
+        <?php endif; ?>
     </div>
 </main>
 <?php include '../view/footer.php'; ?>

@@ -124,6 +124,9 @@ include '../view/header.php';
                             <td class="ticket-id" data-label="#">#<?php echo $ticket['ticket_id']; ?></td>
                             <td class="ticket-title" data-label="Title">
                                 <a href="?action=view_ticket&amp;ticket_id=<?php echo $ticket['ticket_id']; ?>"><?php echo htmlspecialchars($ticket['title']); ?></a>
+                                <?php if ($ticket['attachment']): ?>
+                                    <svg class="clip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Has a screenshot"><title>Has a screenshot</title><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9" /></svg>
+                                <?php endif; ?>
                             </td>
                             <td data-label="Category"><?php echo htmlspecialchars($ticket['category_name']); ?></td>
                             <td data-label="Submitted by"><?php echo htmlspecialchars($ticket['submitted_by']); ?></td>

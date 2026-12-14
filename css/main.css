@@ -844,6 +844,8 @@ legend {
 }
 
 input[type="text"],
+input[type="email"],
+input[type="password"],
 input[type="search"],
 select,
 textarea {
@@ -1335,4 +1337,248 @@ textarea:focus {
     * {
         transition: none !important;
     }
+}
+
+/* ---------- Login / account ---------- */
+.site-nav {
+    margin-left: auto;
+}
+
+.nav-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255, 255, 255, .12);
+}
+
+.nav-account a.nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: .95rem;
+}
+
+.nav-account a.nav-link:hover,
+.nav-account a.nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+}
+
+.nav-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.nav-user .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: .72rem;
+}
+
+.nav-role {
+    display: block;
+    color: #94a3b8;
+    font-size: .75rem;
+    font-weight: 400;
+}
+
+.flash {
+    padding-top: 24px;
+}
+
+.flash .alert {
+    margin-bottom: 0;
+    align-items: center;
+}
+
+.flash + main.container {
+    padding-top: 24px;
+}
+
+.auth-wrap {
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.auth-field + .auth-field {
+    margin-top: 18px;
+}
+
+.label {
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: 6px;
+}
+
+.readonly-value {
+    margin: 0;
+    padding: 10px 0;
+    font-weight: 500;
+}
+
+/* Edit / delete buttons on the ticket page */
+.button.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.button.danger:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.button-row-end {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.button-row-note {
+    margin: 0 0 0 auto;
+    align-self: center;
+}
+
+@media (max-width: 760px) {
+    .nav-account {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .button-row-end,
+    .button-row-note {
+        margin-left: 0;
+    }
+}
+
+/* ---------- Screenshot uploads ---------- */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--text-muted);
+    padding: 10px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+}
+
+input[type="file"]::file-selector-button {
+    font: inherit;
+    font-weight: 600;
+    margin-right: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.current-attachment {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.current-attachment img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ticket-attachment {
+    padding: 0 28px 24px;
+}
+
+.ticket-attachment h2 {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.ticket-attachment img {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.ticket-attachment .hint {
+    margin-top: 6px;
+}
+
+svg.clip {
+    vertical-align: -2px;
+    margin-left: 4px;
+    color: var(--text-muted);
+}
+
+/* ---------- Users page (admin only) ---------- */
+.user-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: .75rem;
+}
+
+.role-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+}
+
+.role-form select {
+    width: auto;
+    min-width: 140px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.role-form .button {
+    padding: 6px 14px;
+}
+
+.badge.role-user       { background: #dcfce7; color: #166534; }
+.badge.role-technician { background: #dbeafe; color: #1d4ed8; }
+.badge.role-admin      { background: #fce7f3; color: #9d174d; }
+
+.role-key {
+    margin-top: 16px;
+    font-size: .9rem;
 }

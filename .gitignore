@@ -1,0 +1,6 @@
+# Images uploaded through the site are not part of the source code
+uploads/*
+!uploads/.htaccess
+
+# Submission ZIP built from this folder
+*.zip

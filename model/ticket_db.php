@@ -19,6 +19,7 @@ function get_statuses() {
 function get_tickets($category_id = null, $status = null, $search = '') {
     global $db;
     $query = 'SELECT t.ticket_id, t.title, t.priority, t.status, t.created_at,
+                     t.attachment,
                      c.category_name,
                      CONCAT(u.first_name, \' \', u.last_name) AS submitted_by,
                      CONCAT(a.first_name, \' \', a.last_name) AS assigned_to
@@ -77,7 +78,8 @@ function get_recent_tickets($limit = 5) {
 function get_ticket($ticket_id) {
     global $db;
     $query = 'SELECT t.ticket_id, t.title, t.description, t.priority, t.status,
-                     t.created_at, t.updated_at,
+                     t.created_at, t.updated_at, t.attachment,
+                     t.user_id, t.category_id, t.assigned_to AS assigned_to_id,
                      c.category_name,
                      CONCAT(u.first_name, \' \', u.last_name) AS submitted_by,
                      u.email AS submitter_email,
@@ -132,20 +134,71 @@ function get_status_counts() {
     return $counts;
 }
 
-/** INSERT a new ticket and return its new ticket_id. */
-function add_ticket($user_id, $category_id, $title, $description, $priority) {
+/**
+ * INSERT a new ticket and return its new ticket_id.
+ * $attachment is the saved image's file name, or null for no image.
+ */
+function add_ticket($user_id, $category_id, $title, $description, $priority, $attachment = null) {
     global $db;
     $query = 'INSERT INTO tickets
-                  (user_id, category_id, title, description, priority)
+                  (user_id, category_id, title, description, priority, attachment)
               VALUES
-                  (:user_id, :category_id, :title, :description, :priority)';
+                  (:user_id, :category_id, :title, :description, :priority, :attachment)';
     $statement = $db->prepare($query);
     $statement->bindValue(':user_id', $user_id, PDO::PARAM_INT);
     $statement->bindValue(':category_id', $category_id, PDO::PARAM_INT);
     $statement->bindValue(':title', $title);
     $statement->bindValue(':description', $description);
     $statement->bindValue(':priority', $priority);
+    $statement->bindValue(':attachment', $attachment, $attachment === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
     $statement->execute();
     $statement->closeCursor();
     return $db->lastInsertId();   // the new ticket_id
+}
+
+/**
+ * UPDATE an existing ticket. $assigned_to may be null for "Unassigned",
+ * and $attachment may be null for "no image".
+ */
+function update_ticket($ticket_id, $category_id, $title, $description,
+                       $priority, $status, $assigned_to, $attachment) {
+    global $db;
+    $query = 'UPDATE tickets
+              SET category_id = :category_id,
+                  title       = :title,
+                  description = :description,
+                  priority    = :priority,
+                  status      = :status,
+                  assigned_to = :assigned_to,
+                  attachment  = :attachment
+              WHERE ticket_id = :ticket_id';
+    $statement = $db->prepare($query);
+    $statement->bindValue(':category_id', $category_id, PDO::PARAM_INT);
+    $statement->bindValue(':title', $title);
+    $statement->bindValue(':description', $description);
+    $statement->bindValue(':priority', $priority);
+    $statement->bindValue(':status', $status);
+    if ($assigned_to === null) {
+        $statement->bindValue(':assigned_to', null, PDO::PARAM_NULL);
+    } else {
+        $statement->bindValue(':assigned_to', $assigned_to, PDO::PARAM_INT);
+    }
+    $statement->bindValue(':attachment', $attachment, $attachment === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+    $statement->bindValue(':ticket_id', $ticket_id, PDO::PARAM_INT);
+    $statement->execute();
+    $statement->closeCursor();
+}
+
+/**
+ * DELETE a ticket. Its rows in ticket_comments are removed automatically
+ * by the ON DELETE CASCADE foreign key.
+ */
+function delete_ticket($ticket_id) {
+    global $db;
+    $query = 'DELETE FROM tickets
+              WHERE ticket_id = :ticket_id';
+    $statement = $db->prepare($query);
+    $statement->bindValue(':ticket_id', $ticket_id, PDO::PARAM_INT);
+    $statement->execute();
+    $statement->closeCursor();
 }
